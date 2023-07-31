@@ -10,6 +10,9 @@ Questo metodo restituisce una serie di ordini che corrispondono ai criteri di fi
 
 - `last_hours_interval`: Un intervallo in ore, rispetto all'ora UTC corrente. Gli ordini modificati in questo intervallo di tempo saranno restituiti.
 - `[altri attributi dell'ordine]`: Possibilità di filtrare gli ordini basandosi su qualsiasi attributo della classe `Order`.
+    - `inner_status`: stato corrente dell'ordine,
+    - `file_name`: nome del file di ordine
+    - `description`: descrizione dell'ordine
 
 ### Struttura della Risposta:
 
@@ -24,6 +27,14 @@ L'endpoint restituisce un oggetto JSON che ha due attributi principali, `data` e
 ### Risposte d'Errore:
 
 - `400 Bad Request`: Se non viene fornito alcun parametro di filtro, o se il valore di `last_hours_interval` non è un numero intero.
+
+Esempio di risposta d'errore.
+
+```json
+{
+    "error": "Bad Request, filter parameters are required"
+}
+```
 
 ### Esempio di Richiesta:
 
@@ -51,9 +62,26 @@ Se la richiesta è riuscita, la risposta sarà simile a:
     "data": [
         {
             "type": "order",
-            ...
-            "id": "446e94af-4446-49b2-9f2d-b731aa9a2c28"
-        },
+            "reserved": null,
+            "description": "",
+            "is_deleted": null,
+            "json_properties": {
+                "unknown_pigments": {},
+                "ingredients": [
+                    {
+                        "pigment_name": "M20",
+                        "weight(g)": 4.0,
+                        "description": "-"
+                    }
+                ]
+            },
+            "inner_status": "DONE",
+            "date_modified": "2023-07-20T09:32:37.163844",
+            "file_name": null,
+            "date_created": "2023-07-20T07:07:21.698657",
+            "order_nr": 230720002000,
+            "id": "b4cc4c80-5e3d-4d8a-9749-fe0c7c5374fb"
+        }
     ],
     "meta": {
         "total": 1
