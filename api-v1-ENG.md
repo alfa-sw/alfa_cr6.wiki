@@ -1,0 +1,83 @@
+Endpoint API: `/api/v1/filtered_orders`
+The `/api/v1/filtered_orders` endpoint allows access to a series of orders filtered based on various parameters.
+
+## HTTP Method: GET
+
+This method returns a series of orders that match the specified filter criteria.
+
+### Query Parameters:
+
+- `last_hours_interval`: An interval in hours, relative to the current UTC time. Orders modified within this time frame will be returned.
+- `[other order attributes]`: Possibility to filter orders based on any attribute of the Order class.
+     - `inner_status`: the current status of the order,
+     - `file_name`: the name of the order file
+     - `description`: the description of the order
+
+### Response Structure:
+
+The endpoint returns a JSON object that has two main attributes, data and meta.
+
+- `data`: An array of Order objects, each of which includes:
+  - `type`: The type of the object, in this case "order".
+  - `reserved`, `description`, `is_deleted`, `inner_status`, `date_modified`, `file_name`, `date_created`, `order_nr`, `id`: Various attributes representing order details.
+  - `json_properties`: An object containing additional order details.
+- `meta`: An object containing the total number of orders returned by the request (total).
+
+### Error Responses:
+
+- `400 Bad Request`: If no filter parameter is provided, or if the value of last_hours_interval is not an integer.
+
+Example error response.
+
+```json
+{
+    "error": "Bad Request, filter parameters are required"
+}
+```
+
+### Example Request:
+
+If there are no orders matching the filter criteria, the endpoint will return:
+
+```json
+{
+    "data": [],
+    "meta": {
+        "total": 0
+    }
+}
+```
+
+If the request is successful, the response will be similar to:
+
+```json
+{
+    "data": [
+        {
+            "type": "order",
+            "reserved": null,
+            "description": "",
+            "is_deleted": null,
+            "json_properties": {
+                "unknown_pigments": {},
+                "ingredients": [
+                    {
+                        "pigment_name": "M20",
+                        "weight(g)": 4.0,
+                        "description": "-"
+                    }
+                ]
+            },
+            "inner_status": "DONE",
+            "date_modified": "2023-07-20T09:32:37.163844",
+            "file_name": null,
+            "date_created": "2023-07-20T07:07:21.698657",
+            "order_nr": 230720002000,
+            "id": "b4cc4c80-5e3d-4d8a-9749-fe0c7c5374fb"
+        }
+    ],
+    "meta": {
+        "total": 1
+    }
+}
+```
