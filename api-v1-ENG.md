@@ -38,6 +38,8 @@ Example error response.
 
 ### Example Request:
 
+`GET /api/v1/filtered_orders?last_hours_interval=12&inner_status=DONE`
+
 If there are no orders matching the filter criteria, the endpoint will return:
 
 ```json
