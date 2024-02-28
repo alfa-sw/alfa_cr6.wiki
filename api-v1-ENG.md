@@ -1,4 +1,5 @@
-Endpoint API: `/api/v1/filtered_orders`
+# Endpoint API: `/api/v1/filtered_orders`
+
 The `/api/v1/filtered_orders` endpoint allows access to a series of orders filtered based on various parameters.
 
 ## HTTP Method: GET
