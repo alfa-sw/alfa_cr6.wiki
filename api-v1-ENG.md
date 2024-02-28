@@ -38,6 +38,8 @@ Example error response.
 
 ### Example Request:
 
+#### Search for all orders with inner_status=DONE
+
 `GET /api/v1/filtered_orders?last_hours_interval=12&inner_status=DONE`
 
 If there are no orders matching the filter criteria, the endpoint will return:
@@ -77,6 +79,105 @@ If the request is successful, the response will be similar to:
             "date_created": "2023-07-20T07:07:21.698657",
             "order_nr": 230720002000,
             "id": "b4cc4c80-5e3d-4d8a-9749-fe0c7c5374fb"
+        }
+    ],
+    "meta": {
+        "total": 1
+    }
+}
+```
+
+#### Search for order created from json file named "FRD_42x_step1 (1).json"
+
+`GET  api/v1/filtered_orders?last_hours_interval=2&file_name=FRD_42x_step1 (1).json`
+
+If the request is successful, the response will be similar to:
+
+```json
+{
+    "data": [
+        {
+            "type": "order",
+            "date_created": "2024-02-28T16:56:26.968315",
+            "description": "",
+            "is_deleted": null,
+            "inner_status": "NEW",
+            "order_nr": 240228008000,
+            "id": "9f84dcd9-a6c6-4c93-9983-dba38a69d092",
+            "reserved": null,
+            "file_name": "FRD_42x_step1 (1).json",
+            "json_properties": {
+                "header": "SW CRx formula file",
+                "version": "1.0.0",
+                "system": "",
+                "operatorId": "",
+                "jobId": "",
+                "batchId": "",
+                "action": null,
+                "meta": {
+                    "brand": "FRD",
+                    "region": "",
+                    "colorCode": "42x",
+                    "variantCode": "",
+                    "colorName": " MIDNIGHT",
+                    "secondName": "GRIS",
+                    "year": "2011/",
+                    "remark": "",
+                    "quality": "Octoplus",
+                    "undercoat": "",
+                    "pictograms": "",
+                    "dateModified": "",
+                    "quantity(l)": 0.1,
+                    "cumulative": 0.0,
+                    "step": 1,
+                    "extraInfo": [
+                        "GREEDINGS"
+                    ],
+                    "batchId": "",
+                    "header": "SW CRx formula file",
+                    "file name": "FRD_42x_step1 (1).json"
+                },
+                "ingredients": [
+                    {
+                        "weight(g)": 1.0,
+                        "tolerance": 0,
+                        "description": "",
+                        "pigment_name": "W89"
+                    },
+                    {
+                        "weight(g)": 2.0001,
+                        "tolerance": 0,
+                        "description": "",
+                        "pigment_name": "W23"
+                    },
+                    {
+                        "weight(g)": 3.0,
+                        "tolerance": 0,
+                        "description": "",
+                        "pigment_name": "W97"
+                    },
+                    {
+                        "weight(g)": 4.0001,
+                        "tolerance": 0,
+                        "description": "",
+                        "pigment_name": "W00"
+                    }
+                ],
+                "extra_lines_to_print": [
+                    "FRD - Octoplus",
+                    "42x - ",
+                    "0.1   MIDNIGHT",
+                    "",
+                    "Wed Feb 28 17:56:26 2024"
+                ],
+                "unknown_pigments": {
+                    "W89": 1.0,
+                    "W23": 2.0001,
+                    "W97": 3.0,
+                    "W00": 4.0001
+                }
+            },
+            "date_modified": "2024-02-28T16:56:27.024373"
         }
     ],
     "meta": {
