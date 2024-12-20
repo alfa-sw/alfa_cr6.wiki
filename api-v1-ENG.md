@@ -1,3 +1,250 @@
+# Endpoint API: `/upload_json_formula`
+
+This endpoint allows to upload a formula in JSON format.
+The HTTP method is *POST*.
+
+## Request body
+
+A JSON formula using the following schema:
+```json
+{
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "type": "object",
+    "properties": {
+        "header": {
+            "const": "SW CRx formula file"
+        },
+        "version": {
+            "type": "string"
+        },
+        "system": {
+            "type": "string"
+        },
+        "operatorId": {
+            "type": "string"
+        },
+        "jobId": {
+            "type": "string"
+        },
+        "batchId": {
+            "type": "integer"
+        },
+        "formulaNumber": {
+            "type": "string"
+        },
+        "meta": {
+            "type": "object",
+            "properties": {
+                "brand": {
+                    "type": "string"
+                },
+                "region": {
+                    "type": "string"
+                },
+                "colorCode": {
+                    "type": "string"
+                },
+                "variantCode": {
+                    "type": "string"
+                },
+                "colorName": {
+                    "type": "string"
+                },
+                "secondName": {
+                    "type": "string"
+                },
+                "year": {
+                    "type": "string"
+                },
+                "remark": {
+                    "type": "string"
+                },
+                "quality": {
+                    "type": "string"
+                },
+                "undercoat": {
+                    "type": "string"
+                },
+                "pictograms": {
+                    "type": "string"
+                },
+                "dateModified": {
+                    "type": "string"
+                },
+                "quantity": {
+                    "type": "number"
+                },
+                "quantityUom": {
+                    "enum": [
+                        "gal",
+                        "l",
+                        "ml",
+                        "oz",
+                        "oz/128",
+                        "oz/96",
+                        "pt",
+                        "qt",
+                        "5gal",
+                        "oz/384"
+                    ],
+                    "description": "The requested quantity's unit of measurement"
+                },
+                "cumulative": {
+                    "type": "number"
+                },
+                "extraInfo": {
+                    "type": "array",
+                    "items": {
+                        "items": {}
+                    }
+                }
+            },
+            "required": [
+                "brand",
+                "region",
+                "colorCode",
+                "variantCode",
+                "colorName",
+                "secondName",
+                "year",
+                "remark",
+                "quality",
+                "undercoat",
+                "pictograms",
+                "dateModified",
+                "quantity",
+                "quantityUom",
+                "cumulative",
+                "extraInfo"
+            ]
+        },
+        "ingredients": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "weight(g)": {
+                        "type": "number",
+                        "description": "The ingredient's weight in grams"
+                    },
+                    "description": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "code",
+                    "weight(g)",
+                    "description"
+                ]
+            }
+        },
+        "extra_lines_to_print": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
+    },
+    "required": [
+        "header",
+        "version",
+        "system",
+        "operatorId",
+        "jobId",
+        "batchId",
+        "formulaNumber",
+        "meta",
+        "ingredients"
+    ]
+}
+```
+
+## Response Structure:
+
+The following JSON object:
+
+```json
+{
+    "data": {
+        "result": "json formula saved.", 
+        "file_name": "<BRAND>_<COLORCODE>", 
+        "batchid": <BATCHID>
+    }
+}
+```
+
+## Example
+```json
+{
+    "header": "SW CRx formula file",
+    "version": "1.0.0",
+    "system": "TEST",
+    "operatorId": "",
+    "jobId": "",
+    "batchId": 1234567890,
+    "action": null,
+    "meta": {
+        "brand": "FORD",
+        "region": "",
+        "colorCode": "724",
+        "variantCode": "",
+        "colorName": " MIDNIGHT SKY PEARL",
+        "secondName": "GRIS METEORE PEARL",
+        "year": "2011/",
+        "remark": "",
+        "quality": "TEST",
+        "undercoat": "",
+        "pictograms": "",
+        "dateModified": "",
+        "quantity": 0.0,
+        "cumulative": 0.0,
+        "extraInfo": [
+            ""
+        ]
+    },
+    "ingredients": [
+        {
+            "code": "01",
+            "weight(g)": 1.0,
+            "tolerance": 0,
+            "description": ""
+        },
+        {
+            "code": "00",
+            "weight(g)": 2.0001,
+            "tolerance": 0,
+            "description": ""
+        },
+        {
+            "code": "85",
+            "weight(g)": 3.0,
+            "tolerance": 0,
+            "description": ""
+        },
+        {
+            "code": "44",
+            "weight(g)": 4.0001,
+            "tolerance": 0,
+            "description": ""
+        }
+    ]
+}
+```
+
+Answer:
+```json
+{
+    "data": {
+        "result": "json formula saved.", 
+        "file_name": "FORD_724", 
+        "batchid": 1234567890
+    }
+}
+```
+
 # Endpoint API: `/api/v1/filtered_orders`
 
 The `/api/v1/filtered_orders` endpoint allows access to a series of orders filtered based on various parameters.
