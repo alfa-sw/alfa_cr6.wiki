@@ -2,27 +2,16 @@
 
 Questa documentazione descrive l'endpoint API `HeadStatusApi` che permette di ottenere lo stato operativo di una specifica "testa" (head) identificata dal parametro numerico `head_id`.
 
-CR6 schema
-+--------------+--------------+--------------+
-| Head A       | Head B       | Head C       |
-|              |              |              |
-| head_id 0    | head_id 2    | head_id 4    |
-+--------------+--------------+--------------+
-| Head F       | Head E       | Head D       |
-|              |              |              |
-| head_id 1    | head_id 3    | head_id 5    |
-+--------------+--------------+--------------+
+### CR6 schema
+| HEAD A <br>  head_id 0    | HEAD B <br>  head_id 2    | HEAD C <br>  head_id 4    |
+|-------------|-------------|-------------|
+| HEAD F <br>  head_id 1    | HEAD E <br>  head_id 3    | HEAD D <br>  head_id 5    |
 
-CR4 schema
-+--------------+--------------+
-| Head A       | Head C       |
-|              |              |
-| head_id 0    | head_id 4    |
-+--------------+--------------+
-| Head F       | Head D       |
-|              |              |
-| head_id 1    | head_id 5    |
-+--------------+--------------+
+### CR4 schema
+| HEAD A <br>  head_id 0    | HEAD C <br>  head_id 4    |
+|-------------|-------------|
+| HEAD F <br>  head_id 1    | HEAD D <br>  head_id 5    |
+
 
 ## Endpoint
 
