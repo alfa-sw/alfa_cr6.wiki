@@ -170,13 +170,16 @@ The following JSON object:
 {
     "data": {
         "result": "json formula saved.", 
-        "file_name": "<BRAND>_<COLORCODE>", 
+        "file_name": "<BRAND>_<COLORCODE>.json", 
         "batchid": <BATCHID>
     }
 }
 ```
 
-## Example
+## Examples:
+
+### Successful upload
+
 ```json
 {
     "header": "SW CRx formula file",
@@ -234,14 +237,42 @@ The following JSON object:
 }
 ```
 
-Answer:
+Answer (HTTPStatus 200):
 ```json
 {
     "data": {
         "result": "json formula saved.", 
-        "file_name": "FORD_724", 
+        "file_name": "FORD_724.json", 
         "batchid": 1234567890
     }
+}
+```
+
+### BAD REQUEST upload
+
+**malformed body json**
+```json
+{
+    "header": "goofy",
+    "version": "mickey",
+    "system": "TEST",
+    "operatorId": "",
+    "jobId": "",
+    "batchId": 1234567890,
+    "action": null,
+    "meta": {},
+}
+```
+
+**empty body json**
+```json
+{}
+```
+
+Answer (HTTPStatus 400):
+```json
+{
+    "data": {}
 }
 ```
 
