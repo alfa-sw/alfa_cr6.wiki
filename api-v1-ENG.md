@@ -463,3 +463,51 @@ If the request is successful, the response will be similar to:
     }
 }
 ```
+
+## NOTE
+If the external software, when producing a JSON order compliant with the previously provided ALFA JSONSCHEMA, is able to generate a unique ID for each order, this should be set in the "batchId" field (duplicate if it is already set in the "jobId" field). This way, using the filtered_orders API, it will be possible to search for the unique order by filtering for orders where the description is an empty string. This approach enables more accurate order tracking, thereby facilitating better integration and monitoring between the external system and Software Alfa.
+
+### Example
+Sample JSON Order: Unique id "232425" produced by third-party software
+```json
+{
+  "header": "SW CRx formula file",
+  "version": "1.0.0",
+  "system": "TEST",
+  "operatorId": "",
+  "description": "",
+  "jobId": "",
+  "batchId": "232425",
+  "meta": {
+    "brand": "FORD",
+    "region": "",
+    "colorCode": "724",
+    "variantCode": "",
+    "colorName": " MIDNIGHT SKY PEARL",
+    "secondName": "GRIS METEORE PEARL",
+    "year": "2011/",
+    "remark": "",
+    "quality": "TEST",
+    "undercoat": "",
+    "pictograms": "",
+    "dateModified": "",
+    "quantity": 0.0,
+    "cumulative": 0.0,
+    "extraInfo": [""]
+  },
+  "ingredients": [
+    {
+      "code": "01",
+      "weight(g)": 1.0,
+      "tolerance": 0,
+      "description": ""
+    }
+  ]
+}
+```
+
+This command checks the orders generated in the last 2 hours and looks for the one with ID 232425.
+
+```json
+curl -X GET "http://MACHINEIP:8090/api/v1/filtered_orders?last_hours_interval=2&description=232425
+```
